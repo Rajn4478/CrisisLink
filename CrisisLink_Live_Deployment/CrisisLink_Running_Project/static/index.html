@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrisisLink | Responder Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div><div class="eyebrow">AI-ASSISTED EMERGENCY INFORMATION</div><h1>CrisisLink</h1><p>Responder Dashboard · Academic Prototype</p></div>
+  <span class="pill">LOCAL DEMO</span>
+</header>
+<main>
+<section class="stats">
+  <article><strong id="total">0</strong><span>New Reports</span></article>
+  <article class="orange"><strong id="needs">0</strong><span>Needs Review</span></article>
+  <article class="green"><strong id="corroborated">0</strong><span>Corroborated</span></article>
+  <article class="red"><strong id="disputed">0</strong><span>Disputed</span></article>
+</section>
+<section class="panel">
+  <div class="sectionhead"><div><h2>Submit Emergency Report</h2><p>Add a sample report to test the workflow.</p></div></div>
+  <form id="reportForm">
+    <label>Emergency message<textarea id="message" required minlength="5" placeholder="Example: Fire reported near the central market. People may be trapped inside."></textarea></label>
+    <div class="formrow">
+      <label>Source<input id="source" value="Citizen Portal" required></label>
+      <label>Location (optional)<input id="location" placeholder="Example: Central Market, Greater Noida"></label>
+    </div>
+    <button type="submit">Analyse & Add Report</button>
+    <span id="formMessage" role="status"></span>
+  </form>
+</section>
+<section class="panel">
+  <div class="sectionhead"><div><h2>Incident Reports</h2><p>AI suggestions are preliminary. A human must review each report.</p></div><button class="ghost" id="refresh">Refresh</button></div>
+  <div class="tablewrap"><table><thead><tr><th>ID</th><th>Report</th><th>Category</th><th>Urgency</th><th>Status</th><th>Confidence</th><th>Human Action</th></tr></thead><tbody id="reports"></tbody></table></div>
+  <p class="note">Demo only: sample values are not live emergency data. The keyword classifier is not a trained AI model.</p>
+</section>
+</main>
+<footer>CrisisLink · Rajnish Kumar · Academic demonstration only</footer>
+<script src="/static/app.js"></script>
+</body></html>
